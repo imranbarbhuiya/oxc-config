@@ -293,6 +293,28 @@ What Bun does not support:
 
 Oxfmt formats MDX files with the shared formatter config. Oxlint does not lint MDX, so this package does not provide an MDX lint fragment.
 
+## Upgrading
+
+### From 0.1.x
+
+0.2.0 dropped `eslint-plugin-react`, which this config loaded as the `react-js` JS plugin. Oxlint refuses to load a config that still names a `react-js/*` rule (`Plugin 'react-js' not found`), so remove those entries from your `rules`.
+
+The four `react-js` rules this config kept moved to the bundled `mahir-react` plugin. Rename overrides of them:
+
+| 0.1.x                                | 0.2.0 and later                         |
+| ------------------------------------ | --------------------------------------- |
+| `react-js/jsx-newline`               | `mahir-react/jsx-newline`               |
+| `react-js/jsx-sort-props`            | `mahir-react/jsx-sort-props`            |
+| `react-js/no-invalid-html-attribute` | `mahir-react/no-invalid-html-attribute` |
+| `react-js/prefer-read-only-props`    | `mahir-react/prefer-read-only-props`    |
+
+Every other `react-js/*` rule was removed. The JSX layout rules (`jsx-closing-bracket-location`, `jsx-max-props-per-line`, `jsx-tag-spacing` and similar) are Oxfmt's job now, and the rest (`jsx-no-bind`, `boolean-prop-naming`, `no-deprecated` and similar) are no longer enabled. Delete their overrides. To keep one, install `eslint-plugin-react` and add it to your own `jsPlugins`.
+
+### To 0.5
+
+- Type-aware rules run on `tsrs` when it is installed. See [Type-aware linting with tsrs](#type-aware-linting-with-tsrs)
+- Peer ranges: `oxlint` ^1.90.0, `oxlint-tsgolint` >=7.0.2005 and `oxfmt` >=0.74.0 <0.81.0. Oxfmt 0.80 produces the same output as 0.79 with this config
+
 ## Contributors
 
 Thanks to all contributors.
